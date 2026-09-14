@@ -1,0 +1,84 @@
+import { useEffect, useRef } from 'react'
+import Nav from './components/Nav'
+import Hero from './components/Hero'
+import Intro from './components/Intro'
+import Founders from './components/Founders'
+import MissionVision from './components/MissionVision'
+import Services from './components/Services'
+import Process from './components/Process'
+import ClientPlatform from './components/ClientPlatform'
+import TechEcosystem from './components/TechEcosystem'
+import Solutions from './components/Solutions'
+import WhyUgnexa from './components/WhyUgnexa'
+import Tracks from './components/Tracks'
+import CTA from './components/CTA'
+import Footer from './components/Footer'
+
+export default function App() {
+  const progressRef = useRef<HTMLSpanElement>(null)
+
+  // Thin gradient scroll-progress bar along the top edge.
+  useEffect(() => {
+    let raf = 0
+    const update = () => {
+      const doc = document.documentElement
+      const max = doc.scrollHeight - doc.clientHeight
+      const pct = max > 0 ? (window.scrollY / max) * 100 : 0
+      if (progressRef.current) progressRef.current.style.width = `${pct}%`
+      raf = 0
+    }
+    const onScroll = () => {
+      if (!raf) raf = window.requestAnimationFrame(update)
+    }
+    update()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('resize', onScroll)
+    return () => {
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('resize', onScroll)
+      if (raf) window.cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  // Reveal section headers as they enter the viewport. The class gate keeps
+  // everything visible if JS fails; reduced-motion disables it in CSS.
+  useEffect(() => {
+    document.body.classList.add('reveal-ready')
+    const heads = document.querySelectorAll('.section-head, .reveal-item')
+    const obs = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('is-in')
+            obs.unobserve(e.target)
+          }
+        })
+      },
+      { threshold: 0.25 },
+    )
+    heads.forEach((h) => obs.observe(h))
+    return () => obs.disconnect()
+  }, [])
+
+  return (
+    <>
+      <div className="progress" aria-hidden="true"><span ref={progressRef} /></div>
+      <Nav />
+      <main>
+        <Hero />
+        <Intro />
+        <Founders />
+        <MissionVision />
+        <Services />
+        <Process />
+        <ClientPlatform />
+        <TechEcosystem />
+        <Solutions />
+        <WhyUgnexa />
+        <Tracks />
+        <CTA />
+      </main>
+      <Footer />
+    </>
+  )
+}
