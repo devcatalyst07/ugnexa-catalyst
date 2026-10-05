@@ -9,17 +9,18 @@ export default function Intro() {
       <div className="intro__grid reveal-item">
         <div className="intro__statement">
           <p>
-            Great software is more than code. It is engineering applied with purpose —
-            built around people, processes, and measurable business outcomes.
+            We don't make websites. We build the software that runs businesses — and the
+            website comes free with it.
           </p>
         </div>
 
         <div className="intro__body">
           <p>
             Ugnexa was established to make high-quality software engineering accessible to
-            startups, growing businesses, and established organizations alike. Our capabilities
-            span custom software, SaaS platforms, web and mobile applications, AI, automation,
-            system integration, and enterprise solutions.
+            startups, growing businesses, and established organizations alike. Behind every
+            engagement is a team of more than 80 software engineers across frontend, backend,
+            mobile, cloud, QA, and AI & automation — the capability of a large software firm,
+            at a cost businesses can actually plan around.
           </p>
           <p>
             We do not believe technology should exist simply because it is new. Technology

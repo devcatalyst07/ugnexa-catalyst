@@ -39,7 +39,7 @@ export default function CTA() {
           <em>ugnexa — new-project</em>
         </div>
         <div className="cta__body">
-          <p className="cta__line cta__line--dim">{'# an idea, a system to modernize, a process to automate,'}</p>
+          <p className="cta__line cta__line--dim">{'# a manual process, a system to modernize, an idea to launch,'}</p>
           <p className="cta__line cta__line--dim">{'# or a partnership worth exploring — we\u2019d like to hear it.'}</p>
           <p className="cta__line">
             <span className="cta__prompt" aria-hidden="true">{'>'}</span> {typed}

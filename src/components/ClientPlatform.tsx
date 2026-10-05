@@ -15,8 +15,8 @@ const features = [
   },
   {
     id: 'announcements',
-    name: 'Announcements',
-    detail: 'Important milestones, releases, and decisions posted where they can\u2019t be missed.',
+    name: 'Announcements & deliverables',
+    detail: 'Milestones, releases, and decisions posted where they can\u2019t be missed.',
   },
   {
     id: 'communication',
@@ -26,7 +26,7 @@ const features = [
 ]
 
 /**
- * The client workspace: an abstract, CSS-built mock of the platform —
+ * The Catalyst workspace: an abstract, CSS-built mock of the platform —
  * progress, tasks, an announcement, and a message thread — paired with the
  * feature list. Deliberately schematic rather than a fake screenshot.
  */
@@ -58,13 +58,13 @@ export default function ClientPlatform() {
   return (
     <section className="platform" id="platform">
       <div className="section-head section-head--onDark">
-        <p className="mono-comment">{'// your project, in one place'}</p>
-        <h2>A dedicated workspace for every client.</h2>
+        <p className="mono-comment">{'// the catalyst workspace'}</p>
+        <h2>Every client gets a window into the work.</h2>
         <p className="section-lede">
-          Alongside every engagement, clients get access to our own office platform — a
-          centralized workspace for the entire project. Instead of updates, communication, and
-          task tracking scattered across different tools, everything lives in one place,
-          keeping the development process transparent and organized from kickoff to handover.
+          Alongside every engagement, clients get access to Catalyst — our own client workspace
+          for the entire project. Instead of updates, communication, and task tracking scattered
+          across different tools, everything lives in one place, keeping the development process
+          transparent and organized from kickoff to handover.
         </p>
       </div>
 
@@ -81,10 +81,10 @@ export default function ClientPlatform() {
           ))}
         </ul>
 
-        <div className="platform__mock" role="img" aria-label="Schematic view of the client workspace: project progress, task statuses, an announcement, and team messages">
+        <div className="platform__mock" role="img" aria-label="Schematic view of the Catalyst workspace: project progress, task statuses, an announcement, and team messages">
           <div className="platform__mock-bar">
             <span className="platform__dot" /><span className="platform__dot" /><span className="platform__dot" />
-            <em>client workspace</em>
+            <em>catalyst workspace</em>
           </div>
           <div className="platform__mock-body">
             <div className="platform__panel platform__panel--progress">

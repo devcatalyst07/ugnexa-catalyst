@@ -1,19 +1,39 @@
 import { useEffect, useState } from 'react'
 import { regions } from '../data/content'
 
-const TITLE = 'Engineering change through technology'
+const TITLE = 'We build the software that runs your business'
 
 const TICKER = [
-  'React', 'Next.js', 'TypeScript', 'Node.js', 'REST APIs', 'SQL', 'MongoDB',
-  'AWS', 'Cloud', 'PWA', 'AI integrations', 'Automation', 'SaaS', 'System integration',
+  'Custom systems', 'CRM', 'SaaS platforms', 'E-commerce', 'Booking systems',
+  'Logistics', 'Mobile apps', 'PWA', 'Dashboards', 'Automation',
+  'API integrations', 'Cloud', 'React', 'Node.js', 'AWS', 'AI integrations',
 ]
 
 /**
- * The hero emblem: the real Ugnexa mark at the center of the brand's
- * calibration ring, with two thin gradient orbits slowly circling it.
+ * The hero emblem: a wireframe globe inside the brand's calibration ring —
+ * spinning meridians, pulsing nodes on the regions Ugnexa serves, and data
+ * arcs traveling between them. The real mark sits on a hub at the center.
  */
 function BrandEmblem() {
   const ticks = Array.from({ length: 36 }, (_, i) => i * 10)
+
+  // Decorative positions on the front hemisphere (globe: c 230,230 r 150)
+  const nodes = [
+    { id: 'usa', cx: 150, cy: 198, home: false },
+    { id: 'europe', cx: 206, cy: 158, home: false },
+    { id: 'asia', cx: 284, cy: 204, home: false },
+    { id: 'ph', cx: 302, cy: 256, home: true },
+    { id: 'anz', cx: 318, cy: 308, home: false },
+  ]
+
+  const links = [
+    'M 302 256 Q 220 120 150 198', // PH -> USA
+    'M 302 256 Q 268 180 206 158', // PH -> Europe
+    'M 284 204 Q 322 252 318 308', // Asia -> ANZ
+  ]
+
+  // Static rx fallback for browsers that don't animate geometry props
+  const meridians = [150, 112, 64, 20]
 
   return (
     <div className="hero__emblem">
@@ -24,6 +44,8 @@ function BrandEmblem() {
             <stop offset="100%" stopColor="#31c4e8" />
           </linearGradient>
         </defs>
+
+        {/* calibration ring */}
         <g stroke="var(--line-strong)">
           {ticks.map((a) => (
             <line
@@ -35,6 +57,8 @@ function BrandEmblem() {
           ))}
         </g>
         <circle cx="230" cy="230" r="216" fill="none" stroke="var(--line)" strokeWidth="1" />
+
+        {/* orbits */}
         <g className="hero__orbit hero__orbit--a">
           <circle cx="230" cy="230" r="192" fill="none" stroke="url(#orbit)" strokeWidth="3"
             strokeLinecap="round" strokeDasharray="120 1086" />
@@ -43,7 +67,54 @@ function BrandEmblem() {
           <circle cx="230" cy="230" r="176" fill="none" stroke="var(--green)" strokeWidth="2.5"
             strokeLinecap="round" strokeDasharray="34 1071" strokeOpacity="0.85" />
         </g>
+
+        {/* globe wireframe */}
+        <circle className="hero__globe-outline" cx="230" cy="230" r="150" />
+        {/* latitudes (chords of the r=150 sphere) */}
+        <g className="hero__globe-lat">
+          <line x1="118" y1="130" x2="342" y2="130" />
+          <line x1="89" y1="180" x2="371" y2="180" />
+          <line x1="80" y1="230" x2="380" y2="230" />
+          <line x1="89" y1="280" x2="371" y2="280" />
+          <line x1="118" y1="330" x2="342" y2="330" />
+        </g>
+        {/* meridians — rx animates in CSS for the spin illusion */}
+        {meridians.map((rx, i) => (
+          <ellipse
+            key={rx}
+            className="hero__meridian"
+            cx="230" cy="230" rx={rx} ry="150"
+            style={{ animationDelay: `${-i * 3}s` }}
+          />
+        ))}
+
+        {/* data arcs between regions */}
+        {links.map((d, i) => (
+          <g key={d}>
+            <path className="hero__link" d={d} style={{ animationDelay: `${-i * 0.5}s` }} />
+            <circle className="hero__link-pulse" r="3">
+              <animateMotion dur={`${5 + i * 1.4}s`} repeatCount="indefinite" path={d} />
+            </circle>
+          </g>
+        ))}
+
+        {/* region nodes */}
+        {nodes.map((n, i) => (
+          <g key={n.id}>
+            <circle
+              className="hero__node-ping"
+              cx={n.cx} cy={n.cy} r="5"
+              style={{ animationDelay: `${i * 0.5}s`, stroke: n.home ? 'var(--green)' : 'var(--cyan)' }}
+            />
+            <circle
+              className="hero__node"
+              cx={n.cx} cy={n.cy} r={n.home ? 5 : 4}
+              style={{ fill: n.home ? 'var(--green)' : 'var(--cyan)' }}
+            />
+          </g>
+        ))}
       </svg>
+
       <img
         className="hero__logo"
         src="/ugnexa-icon-transparent.png"
@@ -67,7 +138,7 @@ export default function Hero() {
       i += 1
       setTyped(TITLE.slice(0, i))
       if (i >= TITLE.length) window.clearInterval(timer)
-    }, 38)
+    }, 34)
     return () => window.clearInterval(timer)
   }, [])
 
@@ -79,7 +150,7 @@ export default function Hero() {
 
       <div className="hero__inner">
         <div className="hero__copy">
-          <p className="mono-comment">{'/* software, systems, transformation */'}</p>
+          <p className="mono-comment">{'/* custom systems · web & mobile · cloud */'}</p>
           <h1 className="hero__title" aria-label={TITLE}>
             {/* ghost reserves the final layout so typing never shifts content */}
             <span className="hero__title-ghost" aria-hidden="true">{TITLE}_</span>
@@ -89,14 +160,15 @@ export default function Hero() {
             </span>
           </h1>
           <p className="hero__lede">
-            Ugnexa Catalyst Technology Group is a software and technology company founded by
-            experienced engineers. We turn real-world business challenges into reliable,
-            scalable systems — and we stay to keep them improving.
+            Ugnexa Catalyst Technology Group is a software and technology company with a team of
+            more than 80 software engineers. We design and build custom systems around the way
+            your business actually operates — without the traditional software-firm price tag —
+            and we stay as your long-term technology partner.
           </p>
           <div className="hero__actions">
             <a className="btn btn--solid" href="#contact">Start a conversation</a>
-            <a className="btn btn--ghost" href="#work">
-              See what we build <span className="chev" aria-hidden="true">›</span>
+            <a className="btn btn--ghost" href="#partnership">
+              See what's included <span className="chev" aria-hidden="true">›</span>
             </a>
           </div>
           <p className="hero__regions">

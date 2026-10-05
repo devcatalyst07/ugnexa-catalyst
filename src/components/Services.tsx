@@ -13,11 +13,11 @@ export default function Services() {
   return (
     <section className="services" id="services">
       <div className="section-head section-head--onDark">
-        <p className="mono-comment">{'// what we can offer'}</p>
-        <h2>End-to-end engineering, indexed.</h2>
+        <p className="mono-comment">{'// what we deliver'}</p>
+        <h2>Five service pillars. One engineering team.</h2>
         <p className="section-lede">
-          From understanding a business problem to designing, building, integrating, and
-          continuously improving the solution — for startups and established organizations alike.
+          If a process in your business is handled manually, through spreadsheets, chat threads,
+          or tools that never quite fit — we can build the system around it.
         </p>
       </div>
 

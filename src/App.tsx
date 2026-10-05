@@ -1,16 +1,19 @@
 import { useEffect, useRef } from 'react'
 import Nav from './components/Nav'
 import Hero from './components/Hero'
+import Stats from './components/Stats'
 import Intro from './components/Intro'
-import Founders from './components/Founders'
-import MissionVision from './components/MissionVision'
 import Services from './components/Services'
-import Process from './components/Process'
+import Partnership from './components/Partnership'
 import ClientPlatform from './components/ClientPlatform'
+import Process from './components/Process'
 import TechEcosystem from './components/TechEcosystem'
+import Industries from './components/Industries'
 import Solutions from './components/Solutions'
 import WhyUgnexa from './components/WhyUgnexa'
 import Tracks from './components/Tracks'
+import Founders from './components/Founders'
+import MissionVision from './components/MissionVision'
 import CTA from './components/CTA'
 import Footer from './components/Footer'
 
@@ -66,16 +69,19 @@ export default function App() {
       <Nav />
       <main>
         <Hero />
+        <Stats />
         <Intro />
-        <Founders />
-        <MissionVision />
         <Services />
-        <Process />
+        <Partnership />
         <ClientPlatform />
+        <Process />
         <TechEcosystem />
+        <Industries />
         <Solutions />
         <WhyUgnexa />
         <Tracks />
+        <Founders />
+        <MissionVision />
         <CTA />
       </main>
       <Footer />

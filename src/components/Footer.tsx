@@ -2,10 +2,11 @@ import { contact, services } from '../data/content'
 
 const companyLinks = [
   { href: '#about', label: 'About' },
-  { href: '#founders', label: 'The founders' },
-  { href: '#mission', label: 'Mission & vision' },
+  { href: '#partnership', label: 'The partnership' },
   { href: '#approach', label: 'How we work' },
-  { href: '#platform', label: 'Client workspace' },
+  { href: '#platform', label: 'Catalyst workspace' },
+  { href: '#industries', label: 'Industries' },
+  { href: '#founders', label: 'The founders' },
   { href: '#why', label: 'Why Ugnexa' },
   { href: '#contact', label: 'Contact' },
 ]
@@ -28,8 +29,9 @@ export default function Footer() {
             <span>Technology Group</span>
           </p>
           <p className="footer__desc">
-            A software and technology company founded by experienced engineers — delivering
-            engineering-driven solutions that help organizations innovate, modernize, and grow.
+            A software and technology company with 80+ engineers — building custom systems,
+            web and mobile platforms, and long-term technology partnerships for startups,
+            growing businesses, and established organizations.
           </p>
           <a className="footer__email" href={`mailto:${contact.email}`}>{contact.email}</a>
         </div>
@@ -43,7 +45,7 @@ export default function Footer() {
 
         <nav className="footer__col" aria-label="Services">
           <p className="footer__col-title">Services</p>
-          {services.slice(0, 6).map((s) => (
+          {services.map((s) => (
             <a key={s.id} href="#services">{s.name}</a>
           ))}
         </nav>

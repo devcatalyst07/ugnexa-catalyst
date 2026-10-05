@@ -1,5 +1,7 @@
-// Central content model. Replace or extend these records as the company grows —
-// every section of the site renders from this file, not from hardcoded markup.
+// Central content model. Every section of the site renders from this file —
+// update records here and the layout takes care of itself.
+
+/* ---------------------------------------------------------------- services */
 
 export interface Service {
   id: string;
@@ -11,155 +13,211 @@ export interface Service {
 
 export const services: Service[] = [
   {
-    id: 'custom-software',
+    id: 'custom-systems',
     index: 'u.01',
-    name: 'Custom Software Development',
+    name: 'Custom Business Systems',
     summary:
-      'Software built around the way your organization actually works — not the other way around.',
+      'The core of what we do — systems built around the way your business actually operates, not the other way around. If a process lives in spreadsheets, chat threads, or disconnected tools today, we can build the system around it.',
     items: [
-      'Business management systems',
-      'Enterprise applications',
-      'Internal tools and platforms',
-      'CRM and operational systems',
-      'Workflow management',
-      'Data-driven dashboards',
+      'Employee management systems',
+      'CRM & customer management',
+      'Sales & lead management',
+      'Appointment & booking systems',
+      'Inventory management',
+      'Logistics & transportation systems',
+      'Project & task management',
+      'Internal & customer portals',
+      'SaaS platforms',
+      'Business automation',
+      'Custom dashboards & reporting',
+      'API & third-party integrations',
     ],
   },
   {
-    id: 'web-mobile',
+    id: 'web-software',
     index: 'u.02',
-    name: 'Web & Mobile Applications',
+    name: 'Web & Software Development',
     summary:
-      'Modern, scalable digital experiences for customers, employees, and business users.',
+      'Complete coverage from frontend to deployment — the websites, applications, and platforms your business and your customers run on.',
     items: [
+      'Business websites',
       'Web applications',
-      'Mobile applications',
       'Progressive Web Apps',
-      'Customer portals',
-      'E-commerce applications',
-      'Administrative dashboards',
+      'SaaS applications',
+      'Backend & API systems',
+      'Database-driven applications',
+      'Admin dashboards',
+      'Customer-facing platforms',
+      'Internal company platforms',
     ],
   },
   {
-    id: 'saas',
+    id: 'ecommerce',
     index: 'u.03',
-    name: 'SaaS & Platform Development',
+    name: 'E-commerce',
     summary:
-      'From an idea on paper to a multi-tenant platform with subscriptions, roles, and reporting.',
+      'More than a basic online store — complete selling infrastructure shaped around your products, your operation, and the systems behind it.',
     items: [
-      'SaaS architecture',
-      'Multi-tenant applications',
-      'Subscription and payment systems',
-      'User and organization management',
-      'Role-based access control',
-      'Analytics and reporting',
+      'Online stores',
+      'Product & catalog management',
+      'Customer accounts',
+      'Orders & payments',
+      'Inventory',
+      'Admin dashboards',
+      'Custom e-commerce workflows',
+      'Business-specific integrations',
     ],
   },
   {
-    id: 'ai-automation',
+    id: 'mobile',
     index: 'u.04',
-    name: 'AI & Automation',
+    name: 'Mobile & Cross-Platform Solutions',
     summary:
-      'AI where it earns its place — evaluated on usefulness, reliability, security, and cost, not hype.',
+      'Your operations in your team\u2019s and your customers\u2019 pockets — mobile experiences connected to one central backend.',
     items: [
-      'AI-powered applications',
-      'AI assistants',
-      'Business process automation',
-      'Intelligent workflows',
-      'Recommendation systems',
-      'AI integrations',
+      'Mobile applications',
+      'Mobile-connected business systems',
+      'GPS & location-enabled applications',
+      'PWA solutions',
+      'Web-to-mobile integrations',
+      'Apps on a central business backend',
     ],
   },
   {
-    id: 'integration',
+    id: 'cloud-infrastructure',
     index: 'u.05',
-    name: 'System Integration & APIs',
+    name: 'Cloud, Backend & Infrastructure',
     summary:
-      'Making the systems you already depend on talk to each other, reliably.',
+      'The reliable technical foundation under everything we deliver — secure, monitored, and maintained for the long run.',
     items: [
-      'REST API development',
-      'CRM and ERP integrations',
-      'Payment integrations',
-      'Communication integrations',
-      'Data synchronization',
-      'Legacy system integration',
-    ],
-  },
-  {
-    id: 'cloud',
-    index: 'u.06',
-    name: 'Cloud & Infrastructure',
-    summary:
-      'Environments that stay reliable and secure as your operations scale.',
-    items: [
-      'Cloud architecture',
-      'Application deployment',
+      'Cloud deployment',
+      'Server configuration',
       'Database architecture',
-      'Performance engineering',
-      'Security implementation',
-      'Monitoring and reliability',
-    ],
-  },
-  {
-    id: 'transformation',
-    index: 'u.07',
-    name: 'Digital Transformation',
-    summary:
-      'Not just digitizing a process — asking how technology makes the process better.',
-    items: [
-      'Manual processes to automated workflows',
-      'Disconnected systems to integrated platforms',
-      'Paper-based operations to digital processes',
-      'Fragmented information to centralized data',
-      'Outdated applications to modern platforms',
-    ],
-  },
-  {
-    id: 'consulting',
-    index: 'u.08',
-    name: 'Consulting & Engineering Advisory',
-    summary:
-      'Sometimes the right solution starts before the first line of code is written.',
-    items: [
-      'Software architecture',
-      'Technology strategy',
-      'Technical feasibility',
-      'Technology selection',
-      'System modernization planning',
-      'Security and reliability review',
-    ],
-  },
-  {
-    id: 'maintenance',
-    index: 'u.09',
-    name: 'Maintenance & Continuous Engineering',
-    summary:
-      'Building a system is only the beginning. We stay to keep it fast, secure, and improving.',
-    items: [
-      'Bug resolution',
-      'Performance optimization',
-      'Security improvements',
-      'Feature development',
-      'Technical debt reduction',
-      'Long-term technical support',
-    ],
-  },
-  {
-    id: 'talent',
-    index: 'u.10',
-    name: 'Technology Talent & Developer Growth',
-    summary:
-      'Growing the people behind the technology — engineers, graduates, and aspiring developers.',
-    items: [
-      'Software and full-stack engineers',
-      'Frontend, backend, and mobile developers',
-      'QA engineers',
-      'DevOps and cloud professionals',
-      'AI and automation professionals',
-      'Graduating students and aspiring developers',
+      'API development',
+      'System integrations',
+      'Storage & authentication',
+      'Infrastructure support',
+      'Maintenance & monitoring',
     ],
   },
 ];
+
+/* ------------------------------------------------------------- partnership */
+
+export interface Perk {
+  id: string;
+  title: string;
+  detail: string;
+  highlight?: boolean;
+}
+
+export const perks: Perk[] = [
+  {
+    id: 'free-website',
+    title: 'A free public business website',
+    detail:
+      'Your main system is the engagement. Your public company website is designed and built alongside it — at no additional development cost.',
+    highlight: true,
+  },
+  {
+    id: 'feature-requests',
+    title: 'Continuous feature requests',
+    detail:
+      'Your system keeps evolving after launch. Request new features and improvements throughout the agreement — not a change-order invoice every time.',
+  },
+  {
+    id: 'second-platform',
+    title: 'A platform for your other business',
+    detail:
+      'Run more than one business? Once your primary system is delivered, a second platform can be built for another business you operate, within the agreement\u2019s scope.',
+  },
+  {
+    id: 'maintenance',
+    title: 'Maintenance & support included',
+    detail:
+      'Bug fixes, monitoring, and technical support are part of the partnership — you are never billed just for asking for help with your own system.',
+  },
+  {
+    id: 'workspace',
+    title: 'The Catalyst client workspace',
+    detail:
+      'Follow projects, tasks, progress, announcements, and deliverables in your own workspace — and talk directly to the team building your system.',
+  },
+  {
+    id: 'creative',
+    title: 'Creative & media support',
+    detail:
+      'Graphics, marketing materials, and business visuals for appropriate projects — from the same team that builds your software.',
+  },
+];
+
+export const perksFootnote =
+  'Included under the applicable 2-year Ugnexa agreement and its scope and terms.';
+
+/* ------------------------------------------------------------------- stats */
+
+export interface Stat {
+  id: string;
+  value: number;
+  suffix: string;
+  label: string;
+  note: string;
+}
+
+export const stats: Stat[] = [
+  {
+    id: 'engineers',
+    value: 80,
+    suffix: '+',
+    label: 'software engineers',
+    note: 'across frontend, backend, mobile, cloud, QA, and AI',
+  },
+  {
+    id: 'regions',
+    value: 5,
+    suffix: '',
+    label: 'regions served',
+    note: 'Philippines, Australia & NZ, Asia, USA, Europe',
+  },
+  {
+    id: 'agreement',
+    value: 2,
+    suffix: '-yr',
+    label: 'partnership agreements',
+    note: 'maintenance and feature requests included',
+  },
+  {
+    id: 'workspace',
+    value: 1,
+    suffix: '',
+    label: 'workspace per client',
+    note: 'full project visibility through Catalyst',
+  },
+];
+
+/* --------------------------------------------------------------- industries */
+
+export interface Industry {
+  id: string;
+  label: string;
+}
+
+export const industries: Industry[] = [
+  { id: 'automotive', label: 'Automotive & dealerships' },
+  { id: 'realestate', label: 'Real estate & property' },
+  { id: 'construction', label: 'Construction' },
+  { id: 'logistics', label: 'Logistics & transportation' },
+  { id: 'retail', label: 'Retail & e-commerce' },
+  { id: 'recruitment', label: 'Recruitment & HR' },
+  { id: 'professional', label: 'Professional services' },
+  { id: 'corporate', label: 'Corporate businesses' },
+  { id: 'services', label: 'Service-based organizations' },
+  { id: 'education', label: 'Education' },
+  { id: 'manufacturing', label: 'Manufacturing' },
+  { id: 'distribution', label: 'Distribution' },
+];
+
+/* ----------------------------------------------------------------- process */
 
 export interface ProcessStage {
   id: string;
@@ -220,6 +278,8 @@ export const processStages: ProcessStage[] = [
   },
 ];
 
+/* -------------------------------------------------------------- tech layers */
+
 export interface TechLayer {
   id: string;
   name: string;
@@ -260,6 +320,8 @@ export const techLayers: TechLayer[] = [
   },
 ];
 
+/* --------------------------------------------------------------- solutions */
+
 export interface Project {
   id: string;
   category: string;
@@ -269,52 +331,52 @@ export interface Project {
   status: 'Representative build' | 'Case study' | 'In delivery';
 }
 
-// Placeholder records demonstrating the kinds of systems Ugnexa is equipped to
-// deliver. Swap these for real client projects as case studies become public.
+// Representative records of the systems Ugnexa delivers. Swap these for real
+// client projects as case studies become public.
 export const projects: Project[] = [
   {
-    id: 'saas-platform',
-    category: 'SaaS platform',
-    title: 'Multi-tenant subscription platform',
+    id: 'dealership-crm',
+    category: 'Automotive',
+    title: 'Dealership CRM & sales platform',
     summary:
-      'Organization management, role-based access, billing, and analytics — the foundation a product company grows on.',
-    stack: ['Next.js', 'TypeScript', 'Node.js', 'SQL', 'AWS'],
-    status: 'Representative build',
-  },
-  {
-    id: 'crm-system',
-    category: 'CRM & operations',
-    title: 'Industry-specific CRM system',
-    summary:
-      'Lead pipelines, communications, and workflow automation shaped around how one industry actually sells and serves.',
+      'Lead pipelines, SMS and telephony, appointments, and workflow automation shaped around how a dealership actually sells and serves.',
     stack: ['React', 'REST APIs', 'MongoDB', 'Telephony & SMS'],
     status: 'Representative build',
   },
   {
+    id: 'logistics-platform',
+    category: 'Logistics',
+    title: 'Logistics & fleet operations platform',
+    summary:
+      'Dispatch, GPS tracking, delivery workflows, and customer visibility — one platform replacing radio calls and spreadsheets.',
+    stack: ['Node.js', 'GPS & maps', 'Mobile', 'Dashboards'],
+    status: 'Representative build',
+  },
+  {
+    id: 'booking-system',
+    category: 'Services',
+    title: 'Appointment & booking system',
+    summary:
+      'Scheduling, reminders, staff availability, and payments for service businesses — built around the calendar the business already runs on.',
+    stack: ['React', 'Node.js', 'Payments', 'Notifications'],
+    status: 'Representative build',
+  },
+  {
+    id: 'ecommerce-platform',
+    category: 'Retail & e-commerce',
+    title: 'Custom e-commerce platform',
+    summary:
+      'Catalog, orders, payments, inventory, and an admin dashboard — with workflows and integrations a template store cannot provide.',
+    stack: ['Next.js', 'TypeScript', 'Payments', 'Inventory'],
+    status: 'Representative build',
+  },
+  {
     id: 'business-management',
-    category: 'Enterprise system',
+    category: 'Enterprise',
     title: 'Business management platform',
     summary:
       'Inventory, scheduling, approvals, and reporting unified into a single internal platform with clear ownership of data.',
     stack: ['React', 'Node.js', 'SQL', 'Role-based access'],
-    status: 'Representative build',
-  },
-  {
-    id: 'ai-assistant',
-    category: 'AI-enabled application',
-    title: 'AI-assisted operations tool',
-    summary:
-      'An assistant embedded in daily workflows — drafting, classifying, and summarizing with humans in control of outcomes.',
-    stack: ['AI integrations', 'TypeScript', 'Node.js', 'Vector search'],
-    status: 'Representative build',
-  },
-  {
-    id: 'workflow-automation',
-    category: 'Automation',
-    title: 'Workflow automation platform',
-    summary:
-      'Manual, paper-based processes turned into monitored digital workflows with audit trails and measurable throughput.',
-    stack: ['Node.js', 'Queues & jobs', 'Integrations', 'Dashboards'],
     status: 'Representative build',
   },
   {
@@ -327,6 +389,8 @@ export const projects: Project[] = [
     status: 'Representative build',
   },
 ];
+
+/* ---------------------------------------------------------- differentiators */
 
 export interface Differentiator {
   id: string;
@@ -342,36 +406,38 @@ export const differentiators: Differentiator[] = [
       'Founded by software engineers, we understand the realities of building, maintaining, scaling, and supporting technology — because we live them.',
   },
   {
+    id: 'scale',
+    term: '80+ engineers, one team',
+    description:
+      'More than 80 software engineers across frontend, backend, mobile, cloud, QA, and AI — assembled around your project, not rented out by the hour.',
+  },
+  {
+    id: 'accessible-cost',
+    term: 'Without the traditional price tag',
+    description:
+      'Custom software at a cost startups and growing businesses can actually plan around — not a traditional software-firm invoice for every conversation.',
+  },
+  {
     id: 'business-before-tech',
     term: 'Business before technology',
     description:
       'We understand the problem, the process, and the desired outcome before deciding what technology it requires.',
   },
   {
-    id: 'long-term-value',
-    term: 'Built for long-term value',
+    id: 'long-term-partner',
+    term: 'Partners, not vendors',
     description:
-      'Maintainability, security, scalability, and reliability come first — not just something that works today.',
+      '2-year agreements with maintenance, support, and feature requests included. We stay after launch — the system keeps improving.',
   },
   {
-    id: 'responsible-innovation',
-    term: 'Responsible innovation',
+    id: 'transparency',
+    term: 'Full visibility, always',
     description:
-      'We explore AI, automation, and emerging technology while staying accountable for its security, accuracy, cost, and practical value.',
-  },
-  {
-    id: 'accessible',
-    term: 'Accessible to every stage',
-    description:
-      'Professional engineering expertise for startups and growing businesses, not only large enterprises.',
-  },
-  {
-    id: 'people-centered',
-    term: 'People-centered engineering',
-    description:
-      'Successful technology depends on people. We value collaboration, learning, clear communication, respect, and sustainable work.',
+      'Every client works inside the Catalyst workspace — progress, tasks, announcements, and communication in one place. You always know where things stand.',
   },
 ];
+
+/* ------------------------------------------------------------------ tracks */
 
 export interface Track {
   id: string;
@@ -383,23 +449,26 @@ export interface Track {
 export const tracks: Track[] = [
   {
     id: 'idea',
-    audience: 'Founders & startups',
-    situation: 'You have an idea, a plan, or an early product that needs to become real.',
+    audience: 'Startups',
+    situation: 'You need to launch fast — an MVP, a SaaS platform, a portal, or a store.',
     outcome: 'We turn it into a working, scalable product — architecture, build, launch, and iteration.',
   },
   {
     id: 'growing',
     audience: 'Growing businesses',
-    situation: 'Your operations have outgrown spreadsheets, manual steps, and disconnected tools.',
-    outcome: 'We modernize and connect your systems so the business can keep growing without friction.',
+    situation:
+      'You\u2019ve outgrown spreadsheets, chat-thread workflows, and generic off-the-shelf tools.',
+    outcome: 'We build a system around your actual operations so the business can grow without friction.',
   },
   {
     id: 'established',
     audience: 'Established organizations',
-    situation: 'You run complex systems that need to improve without disrupting the business.',
-    outcome: 'We extend, integrate, and continuously engineer what you already rely on.',
+    situation: 'You run complex or legacy systems that need to improve without disrupting the business.',
+    outcome: 'We modernize, extend, integrate, and continuously engineer what you already rely on.',
   },
 ];
+
+/* ---------------------------------------------------------------- founders */
 
 export interface Founder {
   id: string;
@@ -420,7 +489,7 @@ export const founders: Founder[] = [
     role: 'Founder & Executive Director',
     photo: '/founders/rj-turingan.png',
     summary:
-      'Senior and Lead Software Engineer with experience across software development, technical leadership, IT analysis, and engineering education. RJ sets Ugnexa’s vision, engineering direction, technical standards, and long-term growth strategy.',
+      'Senior and Lead Software Engineer with experience across software development, technical leadership, IT analysis, and engineering education. RJ sets Ugnexa\u2019s vision, engineering direction, technical standards, and long-term growth strategy.',
     focus: ['Full-stack engineering', 'SaaS development', 'Web architecture', 'Technical leadership'],
     bio: [
       'His primary expertise is in modern web development, full-stack software engineering, SaaS development, and web architecture — designing and developing business applications, scalable web platforms, backend services, APIs, and integrations built around real-world business requirements.',
@@ -435,7 +504,7 @@ export const founders: Founder[] = [
     role: 'Vice President for Engineering & Technology',
     photo: '/founders/jovialis-llanita.png',
     summary:
-      'Senior Software Engineer and Engineering Instructor specializing in web and mobile application development. Jovialis shapes Ugnexa’s engineering practices, technical direction, and software development standards.',
+      'Senior Software Engineer and Engineering Instructor specializing in web and mobile application development. Jovialis shapes Ugnexa\u2019s engineering practices, technical direction, and software development standards.',
     focus: ['Web development', 'Mobile applications', 'Application architecture', 'Backend integrations'],
     bio: [
       'His expertise centers on modern web development, mobile application development, responsive systems, application architecture, backend integrations, and user-oriented digital products — turning requirements and concepts into functional software while weighing usability, maintainability, performance, and scalability.',
@@ -450,7 +519,7 @@ export const founders: Founder[] = [
     role: 'Vice President for Technical Operations',
     photo: '/founders/charl-narvaez.png',
     summary:
-      'Senior Software Engineer with a strong background in backend development, cloud infrastructure, data systems, and technical operations. Charl maintains the technical foundation that supports Ugnexa’s software systems and development operations.',
+      'Senior Software Engineer with a strong background in backend development, cloud infrastructure, data systems, and technical operations. Charl maintains the technical foundation that supports Ugnexa\u2019s software systems and development operations.',
     focus: ['Backend engineering', 'Cloud infrastructure', 'Databases & data systems', 'Reliability & operations'],
     bio: [
       'His expertise focuses on backend engineering, server-side architecture, databases, cloud infrastructure, deployment environments, system integrations, and application reliability — approached from a systems perspective with attention to performance, stability, scalability, security, and maintainability.',
@@ -459,6 +528,8 @@ export const founders: Founder[] = [
     ],
   },
 ];
+
+/* ------------------------------------------------------------------- misc */
 
 export const regions = [
   'Philippines',

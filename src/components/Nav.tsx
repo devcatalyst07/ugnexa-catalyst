@@ -1,17 +1,43 @@
 import { useEffect, useState } from 'react'
+import { useTheme } from '../hooks/useTheme'
 
 const links = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
+  { href: '#partnership', label: 'Partnership' },
   { href: '#approach', label: 'Approach' },
-  { href: '#technology', label: 'Technology' },
-  { href: '#work', label: 'Work' },
+  { href: '#industries', label: 'Industries' },
   { href: '#why', label: 'Why Ugnexa' },
 ]
+
+function ThemeToggle({ theme, onToggle }: { theme: 'light' | 'dark'; onToggle: () => void }) {
+  return (
+    <button
+      className="nav__theme"
+      onClick={onToggle}
+      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
+      title={theme === 'dark' ? 'Light mode' : 'Dark mode'}
+    >
+      {theme === 'dark' ? (
+        /* sun */
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4.4" />
+          <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5 5l1.8 1.8M17.2 17.2 19 19M19 5l-1.8 1.8M6.8 17.2 5 19" />
+        </svg>
+      ) : (
+        /* moon */
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M20.6 14.2A8.6 8.6 0 0 1 9.8 3.4a8.6 8.6 0 1 0 10.8 10.8Z" />
+        </svg>
+      )}
+    </button>
+  )
+}
 
 export default function Nav() {
   const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
+  const { theme, toggle } = useTheme()
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -46,6 +72,8 @@ export default function Nav() {
             </a>
           ))}
         </nav>
+
+        <ThemeToggle theme={theme} onToggle={toggle} />
 
         <a className="nav__cta" href="#contact">
           Start a conversation
