@@ -16,6 +16,14 @@ const socialLinks = [
     href: 'https://www.linkedin.com/company/ugnexa-catalyst-technology-group',
     label: 'LinkedIn',
   },
+  {
+    href: 'https://www.facebook.com/profile.php?id=61594116821394',
+    label: 'Facebook',
+  },
+  {
+    href: 'https://wa.me/639682185957',
+    label: 'WhatsApp: +63 968 218 5957',
+  },
 ]
 
 export default function Footer() {
