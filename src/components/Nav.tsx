@@ -5,7 +5,7 @@ const links = [
   { href: '#about', label: 'About' },
   { href: '#services', label: 'Services' },
   { href: '#partnership', label: 'Partnership' },
-  { href: '#approach', label: 'Approach' },
+  { href: '#blueprint', label: 'Blueprint' },
   { href: '#industries', label: 'Industries' },
   { href: '#why', label: 'Why Ugnexa' },
 ]

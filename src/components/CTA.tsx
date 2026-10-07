@@ -48,14 +48,28 @@ export default function CTA() {
         </div>
       </div>
 
+      <p className="cta__ask">Ready to talk about what you want to build?</p>
+
       <div className="cta__actions">
-        <a className="btn btn--solid btn--onDark" href={`mailto:${contact.email}`}>
-          Start a conversation
+        <a
+          className="btn btn--solid btn--onDark"
+          href={contact.calendly}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Book a 30-minute consultation <span className="chev" aria-hidden="true">›</span>
         </a>
-        <a className="cta__email" href={`mailto:${contact.email}`}>
-          {contact.email}
+        <a className="btn btn--ghost btn--ghostDark" href={`mailto:${contact.email}`}>
+          Email us instead
         </a>
       </div>
+
+      <p className="cta__channels">
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <span aria-hidden="true">·</span>
+        <a href={contact.whatsapp} target="_blank" rel="noopener noreferrer">whatsapp +63 968 218 5957</a>
+      </p>
+
       <p className="cta__reassure">
         No pitch decks required. Describe the problem in your own words — understanding it is
         the first stage of how we work.

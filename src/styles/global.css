@@ -47,7 +47,7 @@
   /* layout */
   --max: 1180px;
   --pad: clamp(20px, 5vw, 64px);
-  --section-y: clamp(72px, 11vw, 148px);
+  --section-y: clamp(52px, 7.5vw, 100px);
 }
 
 /* ---------- dark theme tokens ---------- */
@@ -183,7 +183,7 @@ section > * {
 }
 
 .section-head {
-  margin-bottom: clamp(36px, 6vw, 64px);
+  margin-bottom: clamp(26px, 4.5vw, 46px);
   text-align: center;
 }
 
@@ -602,7 +602,7 @@ section > * {
 
 .hero {
   position: relative;
-  padding-top: clamp(130px, 16vw, 190px);
+  padding-top: clamp(120px, 13vw, 164px);
   background: radial-gradient(760px 420px at 84% 18%, rgba(23, 174, 220, 0.08), transparent 65%);
   overflow: hidden;
 }
@@ -682,7 +682,7 @@ section > * {
 }
 
 .hero__regions {
-  margin-top: 52px;
+  margin-top: 40px;
   font-family: var(--mono);
   font-size: 0.8rem;
   color: var(--mute);
@@ -835,7 +835,7 @@ section > * {
 /* endless capability ticker */
 .hero__ticker {
   max-width: none;
-  margin: clamp(52px, 7vw, 84px) calc(-1 * var(--pad)) calc(-1 * var(--section-y));
+  margin: clamp(40px, 5vw, 60px) calc(-1 * var(--pad)) calc(-1 * var(--section-y));
   padding: 14px 0;
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
@@ -898,11 +898,13 @@ section > * {
 /* ---------- stats band (dark in both themes) ---------- */
 
 .stats {
+  position: relative;
+  overflow: hidden;
   background:
     radial-gradient(700px 360px at 16% 0%, rgba(30, 111, 224, 0.14), transparent 60%),
     var(--dark-bg-2);
   color: var(--dark-text);
-  padding: clamp(44px, 6vw, 72px) var(--pad);
+  padding: clamp(38px, 5vw, 60px) var(--pad);
   border-top: 1px solid var(--dark-line);
   border-bottom: 1px solid var(--dark-line);
 }
@@ -3216,4 +3218,748 @@ section > * {
   }
 
   * { transition-duration: 0.01ms !important; }
+}
+
+/* ============================================================
+   v2.1 — blueprint service, showcase videos, booking CTA,
+   gradient-accent headlines. Appended last so it wins cascade.
+   ============================================================ */
+
+/* gradient keyword — the blue→cyan accent from the brand slides */
+.grad-text,
+.hero__title-accent {
+  background: linear-gradient(95deg, var(--blue), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ---------- blueprint (planning service) ---------- */
+
+.blueprint {
+  position: relative;
+  overflow: hidden;
+}
+
+/* faint drafting grid behind the section */
+.blueprint::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+  background-size: 56px 56px;
+  background-position: center;
+  -webkit-mask-image: radial-gradient(100% 70% at 50% 20%, black 0%, transparent 78%);
+  mask-image: radial-gradient(100% 70% at 50% 20%, black 0%, transparent 78%);
+  pointer-events: none;
+}
+
+.blueprint > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* drafting crosshairs, from the slide frame */
+.blueprint__cross {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.blueprint__cross::before,
+.blueprint__cross::after {
+  content: '';
+  position: absolute;
+  background: var(--cyan);
+  opacity: 0.7;
+}
+
+.blueprint__cross::before {
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  width: 1.5px;
+  transform: translateX(-50%);
+}
+
+.blueprint__cross::after {
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1.5px;
+  transform: translateY(-50%);
+}
+
+.blueprint__cross--tl {
+  top: clamp(60px, 8vw, 110px);
+  left: clamp(18px, 4vw, 56px);
+}
+
+.blueprint__cross--br {
+  bottom: clamp(28px, 5vw, 64px);
+  right: clamp(18px, 4vw, 56px);
+}
+
+.blueprint__tags {
+  list-style: none;
+  margin: 26px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.blueprint__tags li {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--teal);
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 8px 18px;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.blueprint__tags li:hover {
+  border-color: var(--cyan);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+/* how it works — four step cards on a flow */
+.blueprint__steps {
+  list-style: none;
+  margin: 0 auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  counter-reset: none;
+}
+
+.blueprint__step {
+  position: relative;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  border-top: 3px solid;
+  border-image: linear-gradient(90deg, var(--blue), var(--cyan)) 1;
+  padding: 24px 22px 26px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.blueprint__step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 16px 44px var(--card-shadow);
+}
+
+.blueprint__step-num {
+  display: block;
+  font-family: var(--mono);
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  background: linear-gradient(95deg, var(--blue), var(--cyan));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 14px;
+}
+
+.blueprint__step h3 {
+  font-size: 1.05rem;
+  margin-bottom: 10px;
+}
+
+.blueprint__step p {
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+/* flow arrows between the cards */
+.blueprint__step-arrow {
+  position: absolute;
+  right: -14px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 600;
+  z-index: 2;
+}
+
+.blueprint__step:last-child .blueprint__step-arrow {
+  display: none;
+}
+
+.blueprint__steps-note {
+  margin-top: 26px;
+  text-align: center;
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+.blueprint__steps-note em {
+  display: block;
+  margin-top: 4px;
+  font-style: normal;
+  font-weight: 400;
+  font-size: 0.9rem;
+  color: var(--mute);
+}
+
+/* the deliverables document */
+.blueprint__doc {
+  margin-top: clamp(32px, 4.5vw, 52px);
+  max-width: 920px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--cyan);
+  border-radius: 10px;
+  padding: clamp(24px, 3.5vw, 40px);
+  box-shadow: 0 20px 56px var(--card-shadow);
+}
+
+.blueprint__doc-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 22px;
+}
+
+.blueprint__doc-head h3 {
+  font-size: 1.3rem;
+}
+
+.blueprint__doc-head p {
+  margin-top: 4px;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--mute);
+}
+
+.blueprint__doc-count {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--teal);
+  white-space: nowrap;
+}
+
+.blueprint__doc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 32px;
+}
+
+.blueprint__doc-list li {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+}
+
+.blueprint__doc-list strong {
+  display: block;
+  font-size: 0.96rem;
+  font-weight: 600;
+}
+
+.blueprint__doc-list em {
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.7rem;
+  color: var(--teal);
+}
+
+.blueprint__check {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(38, 162, 77, 0.14);
+  border: 1px solid rgba(38, 162, 77, 0.5);
+  color: var(--green);
+  font-size: 0.7rem;
+  font-weight: 700;
+  transform: translateY(2px);
+}
+
+.blueprint__doc-note {
+  margin-top: 22px;
+  padding-top: 16px;
+  border-top: 1px dashed var(--line-strong);
+  color: var(--mute);
+  font-size: 0.92rem;
+}
+
+/* booking CTA inside the section */
+.blueprint__cta {
+  margin-top: clamp(28px, 4vw, 44px);
+  text-align: center;
+}
+
+.blueprint__cta-ask {
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.blueprint__cta-sub {
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--mute);
+}
+
+/* ---------- showcase (brand videos) ---------- */
+
+.showcase {
+  background: var(--panel);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.showcase__grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(20px, 3.5vw, 44px);
+}
+
+.showcase__card {
+  margin: 0;
+  width: min(100%, 400px);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 16px 48px var(--card-shadow);
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.showcase__card:hover {
+  transform: translateY(-4px);
+  border-color: var(--cyan);
+  box-shadow: 0 22px 60px var(--card-shadow);
+}
+
+.showcase__bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.showcase__bar span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--line-strong);
+}
+
+.showcase__bar span:first-child {
+  background: rgba(38, 162, 77, 0.8);
+  animation: live-pulse 2.2s ease-in-out infinite;
+}
+
+.showcase__bar em {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-style: normal;
+  font-size: 0.72rem;
+  color: var(--mute);
+}
+
+.showcase__card video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 9 / 16; /* the spots are vertical 1080x1920 — shown uncropped */
+  height: auto;
+  object-fit: cover;
+  background: #050d17;
+}
+
+.showcase__card figcaption {
+  padding: 14px 18px 16px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ---------- cta: booking row ---------- */
+
+.cta__ask {
+  margin-top: 42px;
+  font-size: clamp(1.15rem, 2vw, 1.4rem);
+  font-weight: 700;
+  color: var(--dark-text);
+}
+
+.cta__actions {
+  margin-top: 20px;
+}
+
+.btn--ghostDark {
+  border-color: var(--dark-line);
+  color: var(--dark-text);
+}
+
+.btn--ghostDark:hover {
+  border-color: var(--cyan);
+}
+
+.cta__channels {
+  margin-top: 24px;
+  font-family: var(--mono);
+  font-size: 0.86rem;
+  color: var(--dark-mute);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 14px;
+}
+
+.cta__channels a {
+  border-bottom: 1px dashed var(--dark-line);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.cta__channels a:hover {
+  color: var(--cyan);
+  border-color: var(--cyan);
+}
+
+.cta__reassure {
+  margin-top: 20px;
+}
+
+/* ---------- responsive for v2.1 ---------- */
+
+@media (max-width: 1020px) {
+  .blueprint__steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .blueprint__step-arrow {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .blueprint__step {
+    text-align: center;
+  }
+
+  .blueprint__doc-list {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint__doc-head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .blueprint__doc-note {
+    text-align: center;
+  }
+
+  .cta__channels {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta__channels span {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .blueprint__steps {
+    grid-template-columns: 1fr;
+  }
+
+  .blueprint__cross {
+    display: none;
+  }
+}
+
+/* ---------- reduced motion for v2.1 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .showcase__bar span:first-child {
+    animation: none;
+  }
+
+  .blueprint__tags li,
+  .blueprint__step,
+  .showcase__card {
+    transition: none;
+  }
+}
+
+/* ============================================================
+   v2.2 — motion pass: animated gradient keywords, drawing
+   section rules, the blueprint workflow diagram, stats sweep,
+   and livelier micro-interactions. Appended last; wins cascade.
+   ============================================================ */
+
+/* gradient keywords slowly pan — a living accent */
+.grad-text,
+.hero__title-accent {
+  background-size: 220% auto;
+  animation: grad-pan 7s ease-in-out infinite;
+}
+
+@keyframes grad-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* section comment rules draw themselves in on reveal */
+.reveal-ready .section-head .mono-comment::before {
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s ease 0.1s;
+}
+
+.reveal-ready .section-head .mono-comment::after {
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s ease 0.1s;
+}
+
+.reveal-ready .section-head.is-in .mono-comment::before,
+.reveal-ready .section-head.is-in .mono-comment::after {
+  transform: scaleX(1);
+}
+
+/* reveals get a touch of scale for depth */
+.reveal-ready .reveal-item {
+  transform: translateY(24px) scale(0.985);
+}
+
+.reveal-ready .reveal-item.is-in {
+  transform: none;
+}
+
+/* stats band: slow light sweep */
+.stats::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 160px;
+  background: linear-gradient(90deg, transparent, rgba(23, 174, 220, 0.09), transparent);
+  transform: translateX(-200px) skewX(-12deg);
+  animation: stats-sweep 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes stats-sweep {
+  to { transform: translateX(calc(100vw + 200px)) skewX(-12deg); }
+}
+
+/* industries: chevron nudges toward the label on hover */
+.industries__chev {
+  transition: transform 0.2s ease;
+}
+
+.industries__cell:hover .industries__chev {
+  transform: translateX(5px);
+}
+
+.industries__cell:hover {
+  box-shadow: 0 10px 28px rgba(23, 174, 220, 0.1);
+}
+
+/* blueprint: flow arrows breathe */
+.blueprint__step-arrow {
+  animation: arrow-nudge 1.8s ease-in-out infinite;
+}
+
+@keyframes arrow-nudge {
+  0%, 100% { transform: translateY(-50%) translateX(0); }
+  50% { transform: translateY(-50%) translateX(5px); }
+}
+
+/* ---------- blueprint example workflow ---------- */
+
+.blueprint__flow {
+  margin-top: clamp(30px, 4vw, 46px);
+  max-width: 1040px;
+}
+
+.blueprint__flow-label {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--teal);
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.blueprint__flow-rail {
+  position: relative;
+  padding: 6px 0;
+}
+
+/* animated data line behind the nodes */
+.blueprint__flow-line {
+  position: absolute;
+  left: 2%;
+  right: 2%;
+  top: 50%;
+  height: 2px;
+  transform: translateY(-50%);
+  background: repeating-linear-gradient(
+    90deg,
+    var(--cyan) 0 7px,
+    rgba(23, 174, 220, 0.12) 7px 14px
+  );
+  animation: flow-dash 1.1s linear infinite;
+}
+
+@keyframes flow-dash {
+  to { background-position: 14px 0; }
+}
+
+/* glowing pulse traveling the pipeline */
+.blueprint__flow-pulse {
+  position: absolute;
+  top: 50%;
+  left: 2%;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px rgba(38, 162, 77, 0.9), 0 0 22px rgba(38, 162, 77, 0.5);
+  animation: flow-travel 5.5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+
+@keyframes flow-travel {
+  0% { left: 2%; opacity: 0; }
+  6% { opacity: 1; }
+  92% { opacity: 1; }
+  100% { left: calc(98% - 10px); opacity: 0; }
+}
+
+.blueprint__flow-rail ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  position: relative;
+}
+
+.blueprint__flow-rail li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg);
+  border: 1.5px solid var(--line-strong);
+  border-radius: 999px;
+  padding: 11px 20px;
+  font-family: var(--mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.blueprint__flow-rail li:hover {
+  transform: translateY(-3px);
+  border-color: var(--cyan);
+  box-shadow: 0 8px 24px var(--card-shadow);
+}
+
+.blueprint__flow-rail li.is-auto {
+  border-color: rgba(38, 162, 77, 0.55);
+}
+
+.blueprint__flow-rail li.is-auto:hover {
+  border-color: var(--green);
+  box-shadow: 0 8px 24px rgba(38, 162, 77, 0.18);
+}
+
+.blueprint__bolt {
+  color: var(--green);
+  font-size: 0.9em;
+}
+
+.blueprint__flow-note {
+  margin-top: 16px;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--mute);
+}
+
+/* ---------- responsive for v2.2 ---------- */
+
+@media (max-width: 1020px) {
+  .blueprint__flow-line,
+  .blueprint__flow-pulse {
+    display: none;
+  }
+
+  .blueprint__flow-rail ol {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .showcase__card {
+    width: min(100%, 420px);
+  }
+}
+
+/* ---------- reduced motion for v2.2 ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .grad-text,
+  .hero__title-accent,
+  .stats::after,
+  .blueprint__step-arrow,
+  .blueprint__flow-line,
+  .blueprint__flow-pulse {
+    animation: none;
+  }
+
+  .stats::after,
+  .blueprint__flow-pulse {
+    display: none;
+  }
+
+  .reveal-ready .section-head .mono-comment::before,
+  .reveal-ready .section-head .mono-comment::after {
+    transform: scaleX(1);
+    transition: none;
+  }
+
+  .reveal-ready .reveal-item {
+    transform: none;
+  }
 }

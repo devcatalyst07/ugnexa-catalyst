@@ -529,6 +529,75 @@ export const founders: Founder[] = [
   },
 ];
 
+
+/* --------------------------------------------------------------- blueprint */
+
+export const blueprint = {
+  tags: ['structured discovery', 'practical blueprint', 'no tech specs needed'],
+  steps: [
+    {
+      id: 'tell',
+      num: '01',
+      title: 'Tell us how your business works',
+      detail: 'Plain language. No specs, no diagrams, no tech vocabulary needed.',
+    },
+    {
+      id: 'review',
+      num: '02',
+      title: 'We review your processes',
+      detail: 'Workflows, pain points, tools, and the opportunities in between.',
+    },
+    {
+      id: 'receive',
+      num: '03',
+      title: 'Receive your system blueprint',
+      detail: 'Features, roles, architecture, MVP scope & roadmap — in one document.',
+    },
+    {
+      id: 'build',
+      num: '04',
+      title: 'Build with us — or anywhere',
+      detail: 'The plan is yours. Our 80+ engineers are ready when you are.',
+    },
+  ],
+  deliverables: [
+    'Business process & workflow review',
+    'Key operational problems & opportunities',
+    'Recommended system features & modules',
+    'User roles & access requirements',
+    'High-level system architecture',
+    'Recommended technology approach',
+    'Automation & integration opportunities',
+    'MVP & feature priorities',
+    'Development roadmap',
+    'Recommended next steps',
+  ],
+};
+
+/* ---------------------------------------------------------------- showcase */
+
+export interface ShowcaseVideo {
+  id: string;
+  src: string;
+  label: string;
+  title: string;
+}
+
+export const showcaseVideos: ShowcaseVideo[] = [
+  {
+    id: 'hype',
+    src: '/media/ugnexa-ad-hype.mp4',
+    label: 'ugnexa — brand spot',
+    title: 'We design the technology behind it.',
+  },
+  {
+    id: 'system',
+    src: '/media/ugnexa-ad-system.mp4',
+    label: 'ugnexa — system spot',
+    title: 'From how you work to what we build.',
+  },
+];
+
 /* ------------------------------------------------------------------- misc */
 
 export const regions = [
@@ -541,5 +610,8 @@ export const regions = [
 
 export const contact = {
   email: 'inquiries@ugnexa-catalyst.com',
+  calendly: 'https://calendly.com/rj-turingan-ugnexa-catalyst/30min',
+  whatsapp: 'https://wa.me/639682185957',
+  facebook: 'https://www.facebook.com/profile.php?id=61594116821394',
   slogan: 'Engineering Change Through Technology',
 };

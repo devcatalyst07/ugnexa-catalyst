@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
 import { regions } from '../data/content'
 
-const TITLE = 'We build the software that runs your business'
+const TITLE_A = 'We build the software that '
+const TITLE_B = 'runs your business'
+const TITLE = TITLE_A + TITLE_B
 
 const TICKER = [
   'Custom systems', 'CRM', 'SaaS platforms', 'E-commerce', 'Booking systems',
@@ -153,9 +155,13 @@ export default function Hero() {
           <p className="mono-comment">{'/* custom systems · web & mobile · cloud */'}</p>
           <h1 className="hero__title" aria-label={TITLE}>
             {/* ghost reserves the final layout so typing never shifts content */}
-            <span className="hero__title-ghost" aria-hidden="true">{TITLE}_</span>
+            <span className="hero__title-ghost" aria-hidden="true">
+              {TITLE_A}
+              <span className="hero__title-accent">{TITLE_B}</span>_
+            </span>
             <span className="hero__title-live" aria-hidden="true">
-              {typed}
+              {typed.slice(0, TITLE_A.length)}
+              <span className="hero__title-accent">{typed.slice(TITLE_A.length)}</span>
               <span className="cursor">_</span>
             </span>
           </h1>

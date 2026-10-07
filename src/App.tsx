@@ -5,11 +5,13 @@ import Stats from './components/Stats'
 import Intro from './components/Intro'
 import Services from './components/Services'
 import Partnership from './components/Partnership'
+import Blueprint from './components/Blueprint'
 import ClientPlatform from './components/ClientPlatform'
 import Process from './components/Process'
 import TechEcosystem from './components/TechEcosystem'
 import Industries from './components/Industries'
 import Solutions from './components/Solutions'
+import Showcase from './components/Showcase'
 import WhyUgnexa from './components/WhyUgnexa'
 import Tracks from './components/Tracks'
 import Founders from './components/Founders'
@@ -73,11 +75,13 @@ export default function App() {
         <Intro />
         <Services />
         <Partnership />
+        <Blueprint />
         <ClientPlatform />
         <Process />
         <TechEcosystem />
         <Industries />
         <Solutions />
+        <Showcase />
         <WhyUgnexa />
         <Tracks />
         <Founders />

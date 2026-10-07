@@ -3,15 +3,19 @@ import { contact, services } from '../data/content'
 const companyLinks = [
   { href: '#about', label: 'About' },
   { href: '#partnership', label: 'The partnership' },
+  { href: '#blueprint', label: 'System Blueprint' },
   { href: '#approach', label: 'How we work' },
   { href: '#platform', label: 'Catalyst workspace' },
   { href: '#industries', label: 'Industries' },
   { href: '#founders', label: 'The founders' },
-  { href: '#why', label: 'Why Ugnexa' },
   { href: '#contact', label: 'Contact' },
 ]
 
-const socialLinks = [
+const connectLinks = [
+  {
+    href: 'https://calendly.com/rj-turingan-ugnexa-catalyst/30min',
+    label: 'Book a consultation',
+  },
   {
     href: 'https://www.linkedin.com/company/ugnexa-catalyst-technology-group',
     label: 'LinkedIn',
@@ -60,7 +64,7 @@ export default function Footer() {
 
         <nav className="footer__col" aria-label="Connect">
           <p className="footer__col-title">Connect</p>
-          {socialLinks.map((l) => (
+          {connectLinks.map((l) => (
             <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer">
               {l.label}
             </a>
