@@ -1,35 +1,89 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { contact, showcaseVideos } from '../data/content'
+
+type FilmState = 'idle' | 'loading' | 'playing' | 'paused' | 'error'
 
 function Film({ src, title }: { src: string; title: string }) {
   const ref = useRef<HTMLVideoElement>(null)
-  const [playing, setPlaying] = useState(false)
+  const [state, setState] = useState<FilmState>('idle')
+  const [hasPlayed, setHasPlayed] = useState(false)
   const poster = src.replace(/\.mp4$/, '.jpg')
+  const started = state !== 'idle'
+
+  // Only one film plays at a time: pause this one when another starts.
+  useEffect(() => {
+    const onOther = (e: Event) => {
+      const v = ref.current
+      if (v && e.target !== v && !v.paused) v.pause()
+    }
+    document.addEventListener('play', onOther, true)
+    return () => document.removeEventListener('play', onOther, true)
+  }, [])
+
+  const start = async () => {
+    const v = ref.current
+    if (!v) return
+    setState('loading')
+    try {
+      await v.play()
+    } catch (err) {
+      // An aborted play (e.g. paused before it began) is not a failure.
+      if ((err as DOMException)?.name !== 'AbortError') setState('error')
+    }
+  }
+
+  const retry = () => {
+    const v = ref.current
+    if (!v) return
+    v.load()
+    start()
+  }
 
   return (
-    <figure className={`film ${playing ? 'is-playing' : ''}`}>
-      <div className="film__frame">
+    // The figure's className must stay static: the scroll-reveal hook adds an
+    // `is-in` class to it, and a React re-render would wipe that class and
+    // hide the whole card. Playback state lives on the inner frame instead.
+    <figure className="film">
+      <div className={`film__frame film__frame--${state}`}>
         <video
           ref={ref}
           src={src}
           poster={poster}
-          controls={playing}
+          controls={started && state !== 'error'}
           playsInline
-          preload="none"
-          onPlay={() => setPlaying(true)}
-          onEnded={() => setPlaying(false)}
+          preload="metadata"
+          onWaiting={() => setState((s) => (s === 'idle' ? s : 'loading'))}
+          onPlaying={() => { setHasPlayed(true); setState('playing') }}
+          onPause={() => setState((s) => (s === 'error' ? s : 'paused'))}
+          onEnded={() => { setHasPlayed(false); setState('idle') }}
+          onError={() => setState((s) => (s === 'idle' ? s : 'error'))}
           aria-label={title}
         />
-        {!playing && (
+
+        {/* Poster image stays on top until the first frame is actually playing. */}
+        {(state === 'idle' || (state === 'loading' && !hasPlayed)) && (
+          <img className="film__poster" src={poster} alt="" aria-hidden="true" />
+        )}
+
+        {state === 'idle' && (
           <button
             type="button"
             className="film__play"
-            onClick={() => ref.current?.play()}
+            onClick={start}
             aria-label={`Play film: ${title}`}
           >
             <span className="film__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
             <span className="film__play-label">Play film</span>
           </button>
+        )}
+
+        {state === 'loading' && <span className="film__spinner" role="status" aria-label="Loading film" />}
+
+        {state === 'error' && (
+          <div className="film__error" role="alert">
+            <p>This film couldn’t load.</p>
+            <button type="button" className="btn btn--quiet" onClick={retry}>Try again</button>
+          </div>
         )}
       </div>
       <figcaption>{title}</figcaption>

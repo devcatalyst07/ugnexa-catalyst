@@ -13,7 +13,6 @@ import Showcase from './components/Showcase'
 import Faq from './components/Faq'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
-import Marquee from './components/Marquee'
 import { useReveal } from './hooks/useReveal'
 
 export default function App() {
@@ -24,7 +23,6 @@ export default function App() {
       <Nav />
       <main id="main">
         <Hero />
-        <Marquee />
         <Proof />
         <Services />
         <Partnership />
