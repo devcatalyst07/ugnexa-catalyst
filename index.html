@@ -4,8 +4,8 @@
     <meta charset="UTF-8" />
     <!-- social sharing preview -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="Ugnexa Catalyst — Your next system, built with you" />
-    <meta property="og:description" content="Custom web, mobile & business systems by a team of 80+ engineers. Book a free 30-minute consultation." />
+    <meta property="og:title" content="Ugnexa Catalyst — Your technology partner, wherever business happens" />
+    <meta property="og:description" content="Custom business systems, web and mobile apps, cloud, and AI by a team of 80+ engineers serving six regions. Book a free 30-minute consultation." />
     <meta property="og:url" content="https://www.ugnexa-catalyst.digital/" />
     <meta property="og:image" content="https://www.ugnexa-catalyst.digital/og-banner.png" />
     <meta property="og:image:width" content="2400" />
@@ -13,12 +13,19 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.ugnexa-catalyst.digital/og-banner.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Ugnexa Catalyst Technology Group — a software and technology company founded by engineers. Engineering Change Through Technology." />
+    <meta name="description" content="Ugnexa Catalyst Technology Group builds custom business systems, web and mobile platforms, cloud, and AI for businesses across the Philippines, Australia & New Zealand, Asia, the UAE, the USA, and Europe." />
     <link rel="icon" type="image/png" sizes="32x32" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="512x512" href="/apple-touch-icon.png"/>
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0c1b29" />
-    <title>Ugnexa Catalyst Technology Group</title>
+    <meta name="theme-color" content="#071426" />
+    <script>
+      try {
+        var t = localStorage.getItem('ugnexa-theme');
+        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
+        else if (matchMedia('(prefers-color-scheme: dark)').matches) document.documentElement.dataset.theme = 'dark';
+      } catch (e) {}
+    </script>
+    <title>Ugnexa Catalyst Technology Group | Your technology partner for business</title>
   </head>
   <body>
     <div id="root"></div>

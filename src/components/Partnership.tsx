@@ -1,40 +1,42 @@
 import { perks, perksFootnote } from '../data/content'
 
-/**
- * The commercial heart of the site: what a 2-year Ugnexa agreement includes.
- * Six inclusion cards, with the free public website visually promoted as the
- * headline bonus.
- */
 export default function Partnership() {
+  const [lead, ...rest] = perks
   return (
-    <section className="partnership" id="partnership">
-      <div className="section-head">
-        <p className="mono-comment">{'// the ugnexa partnership'}</p>
-        <h2>One agreement.<br />A complete technology team.</h2>
-        <p className="section-lede">
-          Most firms hand over a build, then invoice for everything that comes after. A Ugnexa
-          partnership is structured differently — a 2-year agreement that includes far more than
-          the system itself.
-        </p>
-      </div>
+    <section className="section partnership" id="partnership">
+      <div className="wrap">
+        <header className="section__head section__head--split" data-reveal>
+          <h2>Every engagement is a two-year partnership</h2>
+          <p>
+            We don’t hand over a system and disappear. Your agreement keeps the same team
+            improving, supporting, and extending what we built together.
+          </p>
+        </header>
 
-      <div className="partnership__grid reveal-item reveal-stagger">
-        {perks.map((p) => (
-          <article
-            key={p.id}
-            className={`perk ${p.highlight ? 'perk--highlight' : ''}`}
-          >
-            <p className="perk__tag">
-              <span className="tick" aria-hidden="true">›</span>
-              {p.highlight ? 'free with your agreement' : 'included'}
-            </p>
-            <h3>{p.title}</h3>
-            <p className="perk__detail">{p.detail}</p>
+        <div className="partnership__grid">
+          <article className="partnership__lead" data-reveal>
+            <svg className="partnership__art" viewBox="0 0 200 200" aria-hidden="true">
+              <circle cx="100" cy="100" r="96" />
+              <ellipse cx="100" cy="100" rx="44" ry="96" />
+              <ellipse cx="100" cy="100" rx="80" ry="96" />
+              <path d="M4 100h192M18 52h164M18 148h164" />
+            </svg>
+            <p className="partnership__badge">Included with your system</p>
+            <h3>{lead.title}</h3>
+            <p>{lead.detail}</p>
           </article>
-        ))}
+          <ul className="partnership__list" data-stagger>
+            {rest.map((p) => (
+              <li key={p.id} className="perk">
+                <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                <h3>{p.title}</h3>
+                <p>{p.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <p className="footnote">{perksFootnote}</p>
       </div>
-
-      <p className="partnership__footnote">{`/* ${perksFootnote} */`}</p>
     </section>
   )
 }

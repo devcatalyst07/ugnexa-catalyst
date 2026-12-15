@@ -1,38 +1,59 @@
-import { showcaseVideos } from '../data/content'
+import { useRef, useState } from 'react'
+import { contact, showcaseVideos } from '../data/content'
 
-/**
- * Ugnexa in motion: the two brand spots, framed as player windows in the
- * site's terminal style. Videos load lazily (preload="metadata") and play
- * on demand with native controls.
- */
+function Film({ src, title }: { src: string; title: string }) {
+  const ref = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
+  const poster = src.replace(/\.mp4$/, '.jpg')
+
+  return (
+    <figure className={`film ${playing ? 'is-playing' : ''}`}>
+      <div className="film__frame">
+        <video
+          ref={ref}
+          src={src}
+          poster={poster}
+          controls={playing}
+          playsInline
+          preload="none"
+          onPlay={() => setPlaying(true)}
+          onEnded={() => setPlaying(false)}
+          aria-label={title}
+        />
+        {!playing && (
+          <button
+            type="button"
+            className="film__play"
+            onClick={() => ref.current?.play()}
+            aria-label={`Play film: ${title}`}
+          >
+            <span className="film__play-icon"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg></span>
+            <span className="film__play-label">Play film</span>
+          </button>
+        )}
+      </div>
+      <figcaption>{title}</figcaption>
+    </figure>
+  )
+}
+
 export default function Showcase() {
   return (
-    <section className="showcase" id="showcase">
-      <div className="section-head">
-        <p className="mono-comment">{'// ugnexa in motion'}</p>
-        <h2>Press play.</h2>
-        <p className="section-lede">
-          Two short spots — who we are, and how a conversation becomes a working system.
-        </p>
-      </div>
-
-      <div className="showcase__grid reveal-item reveal-stagger">
-        {showcaseVideos.map((v) => (
-          <figure className="showcase__card" key={v.id}>
-            <div className="showcase__bar" aria-hidden="true">
-              <span /><span /><span />
-              <em>{v.label}</em>
-            </div>
-            <video
-              src={v.src}
-              controls
-              playsInline
-              preload="metadata"
-              aria-label={v.title}
-            />
-            <figcaption>{v.title}</figcaption>
-          </figure>
-        ))}
+    <section className="films" id="films">
+      <div className="wrap films__grid">
+        <div className="films__copy" data-reveal>
+          <h2>See how we think about technology</h2>
+          <p>
+            Two short films: who we are, and how a conversation about your business becomes a
+            working system.
+          </p>
+          <a className="btn btn--primary" href={contact.calendly} target="_blank" rel="noopener noreferrer">
+            Book a free consultation
+          </a>
+        </div>
+        <div className="films__row" data-stagger>
+          {showcaseVideos.map((v) => <Film key={v.id} src={v.src} title={v.title} />)}
+        </div>
       </div>
     </section>
   )

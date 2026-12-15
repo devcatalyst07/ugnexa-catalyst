@@ -100,6 +100,21 @@ export const services: Service[] = [
       'Maintenance & monitoring',
     ],
   },
+  {
+    id: 'ai-integration',
+    index: 'u.06',
+    name: 'AI Integration & Automation',
+    summary:
+      'AI built into the systems you already run — your website, your CRM, your internal tools — where it saves time or answers questions your team keeps asking.',
+    items: [
+      'AI assistants inside your platforms',
+      'AI in CRMs & sales workflows',
+      'Website chat & lead qualification',
+      'Document & data processing',
+      'Process automation',
+      'Intelligent reporting',
+    ],
+  },
 ];
 
 /* ------------------------------------------------------------- partnership */
@@ -174,10 +189,10 @@ export const stats: Stat[] = [
   },
   {
     id: 'regions',
-    value: 5,
+    value: 6,
     suffix: '',
     label: 'regions served',
-    note: 'Philippines, Australia & NZ, Asia, USA, Europe',
+    note: 'Philippines, Australia & NZ, Asia, the UAE, USA, Europe',
   },
   {
     id: 'agreement',
@@ -468,68 +483,6 @@ export const tracks: Track[] = [
   },
 ];
 
-/* ---------------------------------------------------------------- founders */
-
-export interface Founder {
-  id: string;
-  index: string;
-  name: string;
-  role: string;
-  photo: string;
-  summary: string;
-  focus: string[];
-  bio: string[];
-}
-
-export const founders: Founder[] = [
-  {
-    id: 'rj-turingan',
-    index: 'f.01',
-    name: 'RJ Turingan',
-    role: 'Founder & Executive Director',
-    photo: '/founders/rj-turingan.png',
-    summary:
-      'Senior and Lead Software Engineer with experience across software development, technical leadership, IT analysis, and engineering education. RJ sets Ugnexa\u2019s vision, engineering direction, technical standards, and long-term growth strategy.',
-    focus: ['Full-stack engineering', 'SaaS development', 'Web architecture', 'Technical leadership'],
-    bio: [
-      'His primary expertise is in modern web development, full-stack software engineering, SaaS development, and web architecture — designing and developing business applications, scalable web platforms, backend services, APIs, and integrations built around real-world business requirements.',
-      'RJ has also served as an Engineering Instructor in multiple colleges and universities, experience that sharpened his technical communication and mentoring and reinforces his belief in continuous learning and strong engineering teams. His work in IT analysis and coordination gives him a broader view of how technology interacts with business operations.',
-      'As Executive Director, he focuses on establishing Ugnexa as an engineering-driven company where software is developed with purpose, architecture is carefully considered, and solutions address actual business needs rather than technology trends.',
-    ],
-  },
-  {
-    id: 'jovialis-llanita',
-    index: 'f.02',
-    name: 'Jovialis Llanita',
-    role: 'Vice President for Engineering & Technology',
-    photo: '/founders/jovialis-llanita.png',
-    summary:
-      'Senior Software Engineer and Engineering Instructor specializing in web and mobile application development. Jovialis shapes Ugnexa\u2019s engineering practices, technical direction, and software development standards.',
-    focus: ['Web development', 'Mobile applications', 'Application architecture', 'Backend integrations'],
-    bio: [
-      'His expertise centers on modern web development, mobile application development, responsive systems, application architecture, backend integrations, and user-oriented digital products — turning requirements and concepts into functional software while weighing usability, maintainability, performance, and scalability.',
-      'His background as a college Engineering Instructor, working with students and aspiring engineers, gives him a strong ability to communicate technical concepts, mentor developers, and contribute to a culture of continuous improvement.',
-      'At Ugnexa, he guides the engineering team in developing modern solutions and evaluating technologies that provide practical value to clients, keeping projects maintainable and adaptable as they grow.',
-    ],
-  },
-  {
-    id: 'charl-narvaez',
-    index: 'f.03',
-    name: 'Charl Narvaez',
-    role: 'Vice President for Technical Operations',
-    photo: '/founders/charl-narvaez.png',
-    summary:
-      'Senior Software Engineer with a strong background in backend development, cloud infrastructure, data systems, and technical operations. Charl maintains the technical foundation that supports Ugnexa\u2019s software systems and development operations.',
-    focus: ['Backend engineering', 'Cloud infrastructure', 'Databases & data systems', 'Reliability & operations'],
-    bio: [
-      'His expertise focuses on backend engineering, server-side architecture, databases, cloud infrastructure, deployment environments, system integrations, and application reliability — approached from a systems perspective with attention to performance, stability, scalability, security, and maintainability.',
-      'Beyond application development, he contributes to the infrastructure and operational side of software systems, ensuring applications have the technical foundation to operate reliably and scale as requirements increase.',
-      'He works closely with engineering leadership and the development team so that technical decisions consider both immediate requirements and long-term operational needs — the complete lifecycle from development and deployment to monitoring and data management.',
-    ],
-  },
-];
-
-
 /* --------------------------------------------------------------- blueprint */
 
 export const blueprint = {
@@ -598,20 +551,76 @@ export const showcaseVideos: ShowcaseVideo[] = [
   },
 ];
 
-/* ------------------------------------------------------------------- misc */
+/* ------------------------------------------------------------------ regions */
 
-export const regions = [
-  'Philippines',
-  'Australia & New Zealand',
-  'Asia',
-  'USA',
-  'Europe',
+export interface Region {
+  id: string;
+  name: string;
+  city: string;
+  tz: string;
+  location: [number, number];
+  home?: boolean;
+}
+
+// Where Ugnexa works. `city` is the local-time reference shown in the hero.
+export const regions: Region[] = [
+  { id: 'ph', name: 'Philippines', city: 'Manila', tz: 'Asia/Manila', location: [14.5995, 120.9842], home: true },
+  { id: 'anz', name: 'Australia & NZ', city: 'Sydney', tz: 'Australia/Sydney', location: [-33.8688, 151.2093] },
+  { id: 'asia', name: 'Asia', city: 'Singapore', tz: 'Asia/Singapore', location: [1.3521, 103.8198] },
+  { id: 'uae', name: 'UAE', city: 'Dubai', tz: 'Asia/Dubai', location: [25.2048, 55.2708] },
+  { id: 'europe', name: 'Europe', city: 'London', tz: 'Europe/London', location: [51.5072, -0.1276] },
+  { id: 'usa', name: 'USA', city: 'New York', tz: 'America/New_York', location: [40.7128, -74.006] },
 ];
+
+/* --------------------------------------------------------------------- faq */
+
+export interface Faq {
+  id: string;
+  q: string;
+  a: string;
+}
+
+export const faqs: Faq[] = [
+  {
+    id: 'specs',
+    q: 'Do I need technical specifications before we talk?',
+    a: 'No. Describe how your business works in plain language. Understanding the problem is the first stage of our process, and the System Blueprint exists to turn that conversation into features, roles, architecture, and a roadmap.',
+  },
+  {
+    id: 'included',
+    q: 'What does a partnership include?',
+    a: 'Engagements run under a 2-year agreement that includes your main system, a public business website at no additional development cost, continuous feature requests, maintenance and support, access to the Catalyst client workspace, and creative and media support for appropriate projects, all within the agreement\u2019s scope and terms.',
+  },
+  {
+    id: 'regions',
+    q: 'Where are your clients, and how do you work across time zones?',
+    a: 'We work remotely with organizations across the Philippines, Australia & New Zealand, Asia, the United Arab Emirates, the United States, and Europe. Progress, tasks, and conversations live in your Catalyst workspace, so you always know where things stand, whatever the hour.',
+  },
+  {
+    id: 'existing',
+    q: 'Can you work with the systems we already have?',
+    a: 'Yes. We modernize, extend, and integrate existing platforms as well as building new ones, connecting your system to the tools your operations already depend on.',
+  },
+  {
+    id: 'ai',
+    q: 'Can you add AI to our website or CRM?',
+    a: 'Yes. We integrate AI into websites, CRMs, and other business systems, applied where it creates measurable value: assistants, lead qualification, document processing, and automated workflows.',
+  },
+  {
+    id: 'progress',
+    q: 'How will I follow progress during the build?',
+    a: 'Every client gets the Catalyst workspace: live project progress, tasks and their status, announcements and deliverables, and direct communication with the engineers building your system.',
+  },
+];
+
+/* ------------------------------------------------------------------ contact */
 
 export const contact = {
   email: 'inquiries@ugnexa-catalyst.com',
   calendly: 'https://calendly.com/rj-turingan-ugnexa-catalyst/30min',
   whatsapp: 'https://wa.me/639682185957',
+  whatsappLabel: '+63 968 218 5957',
   facebook: 'https://www.facebook.com/profile.php?id=61594116821394',
+  linkedin: 'https://www.linkedin.com/company/ugnexa-catalyst-technology-group',
   slogan: 'Engineering Change Through Technology',
 };

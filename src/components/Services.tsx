@@ -1,88 +1,47 @@
-import { useState } from 'react'
-import { services } from '../data/content'
+import { contact, services } from '../data/content'
 
-/**
- * The capability registry: a selectable index on the left, live detail on the
- * right. On small screens the same data renders as an accordion — a different
- * layout, not a shrunken one.
- */
+const icons: Record<string, JSX.Element> = {
+  'custom-systems': <path d="M4 5h7v6H4zM13 5h7v3h-7zM13 10h7v9h-7zM4 13h7v6H4z" />,
+  'web-software': <><rect x="3" y="4" width="18" height="14" rx="2" /><path d="M3 8h18M9 21h6" /></>,
+  ecommerce: <><path d="M4 5h2l2 10h10l2-7H7.5" /><circle cx="10" cy="19" r="1.3" /><circle cx="17" cy="19" r="1.3" /></>,
+  mobile: <><rect x="7" y="2.5" width="10" height="19" rx="2.5" /><path d="M11 18.5h2" /></>,
+  'cloud-infrastructure': <path d="M7 18h10a4 4 0 0 0 .6-8A6 6 0 0 0 6 9.5 4.3 4.3 0 0 0 7 18Z" />,
+  'ai-integration': <><path d="M12 3v3M12 18v3M3 12h3M18 12h3" /><rect x="7" y="7" width="10" height="10" rx="2.5" /><path d="M10 12h4M12 10v4" /></>,
+}
+
 export default function Services() {
-  const [activeId, setActiveId] = useState(services[0].id)
-  const active = services.find((s) => s.id === activeId) ?? services[0]
-
   return (
-    <section className="services" id="services">
-      <div className="section-head section-head--onDark">
-        <p className="mono-comment">{'// what we deliver'}</p>
-        <h2>Five service pillars. One engineering team.</h2>
-        <p className="section-lede">
-          If a process in your business is handled manually, through spreadsheets, chat threads,
-          or tools that never quite fit — we can build the system around it.
-        </p>
-      </div>
+    <section className="section services" id="services">
+      <div className="wrap">
+        <header className="section__head section__head--split" data-reveal>
+          <h2>What we build for your business</h2>
+          <div>
+            <p>
+              Six practices, one engineering team. Most clients start with one system and grow
+              into the rest as the business does.
+            </p>
+            <a className="link" href={contact.calendly} target="_blank" rel="noopener noreferrer">
+              Talk to us about your project
+            </a>
+          </div>
+        </header>
 
-      {/* Desktop / tablet: registry layout */}
-      <div className="services__registry reveal-item">
-        <ul className="services__index" role="tablist" aria-label="Services">
+        <div className="services__grid" data-stagger>
           {services.map((s) => (
-            <li key={s.id}>
-              <button
-                role="tab"
-                aria-selected={s.id === activeId}
-                className={s.id === activeId ? 'is-active' : ''}
-                onClick={() => setActiveId(s.id)}
-              >
-                <span className="services__num">{s.index}</span>
-                <span className="services__name">{s.name}</span>
-                <span className="chev" aria-hidden="true">›</span>
-              </button>
-            </li>
+            <article key={s.id} className="svc">
+              <div className="svc__icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+                  {icons[s.id]}
+                </svg>
+              </div>
+              <h3>{s.name}</h3>
+              <p>{s.summary}</p>
+              <ul className="svc__items">
+                {s.items.slice(0, 5).map((it) => <li key={it}>{it}</li>)}
+              </ul>
+            </article>
           ))}
-        </ul>
-
-        <div className="services__detail" role="tabpanel" key={active.id}>
-          <p className="services__detail-index">{active.index}</p>
-          <h3>{active.name}</h3>
-          <p className="services__summary">{active.summary}</p>
-          <ul className="services__items">
-            {active.items.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
         </div>
-      </div>
-
-      {/* Mobile: accordion layout */}
-      <div className="services__accordion">
-        {services.map((s) => {
-          const open = s.id === activeId
-          return (
-            <details
-              key={s.id}
-              open={open}
-              onClick={(e) => {
-                e.preventDefault()
-                setActiveId(open ? '' : s.id)
-              }}
-            >
-              <summary>
-                <span className="services__num">{s.index}</span>
-                <span className="services__name">{s.name}</span>
-                <span className={`services__plus ${open ? 'is-open' : ''}`} aria-hidden="true">+</span>
-              </summary>
-              {open && (
-                <div className="services__accordion-body">
-                  <p className="services__summary">{s.summary}</p>
-                  <ul className="services__items">
-                    {s.items.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </details>
-          )
-        })}
       </div>
     </section>
   )

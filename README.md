@@ -25,9 +25,8 @@ site — no component changes needed.
   `'Case study'` and it renders in green like the placeholders).
 - **Contact email**: `contact.email` (currently the inquiries address from the
   company profile). Used by the CTA and footer `mailto:` links.
-- **Founders**: names, roles, condensed summaries, focus tags, and full-bio
+
   paragraphs live in the `founders` array in `content.ts`; photos in
-  `public/founders/`.
 - **Client workspace section**: copy and feature list live in
   `src/components/ClientPlatform.tsx` — link the platform's real URL to this
   section when it goes public.
